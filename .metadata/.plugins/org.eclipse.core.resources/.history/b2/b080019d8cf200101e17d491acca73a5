@@ -1,0 +1,22 @@
+const {defineStore} = Pinia
+
+const useChatStore=defineStore('chat',{
+	state:()=>({
+		stomp:null, // Stomp 객체
+		users:[], // 접속자 명단
+		messages:[], // 메세지 목록
+		currentRoom:'public', // public / private
+		loginUser:''
+	}),
+	actions:{
+		changeRoom(room){
+			this.currentRoom=room;
+			this.messages=[]
+		},
+		connect(){
+			const socket=new SockJS('/chat-ws/')
+		}
+		// 전체 채팅
+		// 1:1 채팅
+	}
+})

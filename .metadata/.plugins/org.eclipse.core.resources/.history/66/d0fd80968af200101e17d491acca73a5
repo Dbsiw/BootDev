@@ -1,0 +1,7 @@
+const {defineStore} = Pinia
+
+const useChatStore=defineStore('chat',{
+	state:()=>({
+		
+	})
+})

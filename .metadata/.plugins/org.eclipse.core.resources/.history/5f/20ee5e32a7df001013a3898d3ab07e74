@@ -1,0 +1,6 @@
+package com.sist.web.service;
+
+public interface SeoulService {
+	public List<SeoulVo> seoulListData(Map map);
+	public int seoulTotalPage(Map map);
+}

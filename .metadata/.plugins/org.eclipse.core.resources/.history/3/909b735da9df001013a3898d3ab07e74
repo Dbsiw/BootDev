@@ -1,0 +1,7 @@
+package com.sist.web.restcontroller;
+// front 연동 => vue : pinia
+//					  => vue의 문법 => javascript
+// 1. java 2. oracle 3. jsp 4. spring
+public class SeoulRestController {
+
+}

@@ -1,0 +1,38 @@
+package com.sist.web.controller;
+import java.util.*;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.sist.web.service.*;
+import com.sist.web.vo.*;
+
+import lombok.RequiredArgsConstructor;
+@Controller
+@RequiredArgsConstructor
+@RequestMapping("databoard/")
+public class DataBoardController {
+	private final DataBoardService dService;
+	
+	@GetMapping("list")
+	public String databoard_list(
+		@RequestParam(name = "page",required = false) String page,
+		Model model
+	)
+	{
+		if(page==null)
+			page="1";
+		int curpage=Integer.parseInt(page);
+		List<DataBoardVO> list=
+				dService.databoardListData((curpage-1)*10);
+		int totalpage=dService.databoardTotalPage();
+		
+		model.addAttribute("list",list);
+		model.addAttribute("curpage",page);
+		model.addAttribute("totalpage",totalpage);
+		
+	}
+}

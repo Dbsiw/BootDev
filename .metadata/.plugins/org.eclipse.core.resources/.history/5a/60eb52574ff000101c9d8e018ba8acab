@@ -1,0 +1,99 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section class="breadcrumb-section set-bg"
+		data-setbg="../images/breadcrumb.jpg">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12 text-center">
+					<div class="breadcrumb__text">
+						<h2>공지사항</h2>
+						<div class="breadcrumb__option">
+							<span>글쓰기</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="product-details spad" id="notice_insert">
+		<div class="container">
+			<div class="row">
+				<table class="table">
+					<tbody>
+						<tr>
+							<td width=10% class="text-center">이름</td>
+							<td width=90% class="text-left"><input type=text
+								ref="memRef" v-model="store.mem_id" size="20"></td>
+						</tr>
+						<tr>
+							<td width=10% class="text-center">제목</td>
+							<td width=90% class="text-left"><input type=text
+								ref="titRef" v-model="store.not_title" size="60"></td>
+						</tr>
+						<tr>
+							<td width=10% class="text-center">내용</td>
+							<td width=90% class="text-left"><textarea rows="10"
+									cols="60" ref="contRef" v-model="store.not_content"
+									style="resize: none;"></textarea></td>
+						</tr>
+						<tr>
+							<td colspan="2" class="text-center">
+								<button class="btn-sm btn-success"
+									@click="store.noticeInsert({memRef,titRef,contRef})">글쓰기</button>
+								<button class="btn-sm btn-info"
+									onclick="javascript:history.back()">취소</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+	<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+	<script src="https://unpkg.com/vue-demi@0.14.6/lib/index.iife.js"></script>
+
+	<script src="https://unpkg.com/pinia@2.1.7/dist/pinia.iife.js"></script>
+
+	<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+	<script src="/noticejs/noticeInsertStore.js"></script>
+	<script>
+    const { createApp, ref } = Vue;
+    const { createPinia } = Pinia;
+
+    // 1. Pinia 인스턴스를 먼저 생성합니다.
+    const pinia = createPinia();
+
+    const app = createApp({
+        setup() {
+            // 3. 이제 앱이 Pinia를 알고 있으므로 에러 없이 스토어를 불러옵니다.
+            const store = useNoticeInsertStore();
+            const memRef = ref(null); // DOM 참조는 null로 초기화하는 것이 관례입니다.
+            const titRef = ref(null);
+            const contRef = ref(null);
+            
+            return {
+                store,
+                memRef,
+                titRef,
+                contRef,
+            }
+        }
+    });
+
+    // 2. 생성한 Pinia를 앱에 먼저 연결(설치)합니다.
+    app.use(pinia);
+    
+    // 4. 모든 준비가 끝난 후 화면에 붙입니다.
+    app.mount("#notice_insert");
+</script>
+</body>
+</html>

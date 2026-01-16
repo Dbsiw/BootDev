@@ -1,0 +1,14 @@
+package com.sist.web.security;
+import java.util.*;
+import java.util.concurrent.*;
+
+import org.springframework.stereotype.Component;
+@Component
+public class WebSocketSessionRegistry {
+	private final Map<String,Set<String>> map=
+						 new ConcurrentHashMap<>();
+	public void register(String userid , String sessionId)
+	{
+		map.computeIfAbsent(userid, k->ConcurrentHashMap.newKeySet()).add(sessionId);
+	}
+}

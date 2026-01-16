@@ -1,0 +1,42 @@
+package com.sist.web;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+/*
+ * Spring-Boot
+ * -----------
+ * Maven / *** Gradle
+ * 		   | 프로젝트 빌드 / 테스트 / 라이브러리 / 배포 자동처리 기능
+ * 		   | 소스 코드를 실행 가능한 프로그램으로 만들어주는 도구
+ * 1. 프로젝트 구조
+ * 	  => ThymeLeaf
+ * 		 => resource
+ * 			  | static : CSS / JS / Image
+ * 			  | templates : HTML
+ * 	  => JSP
+ * 		 | main => webapp => WEB-INF => JSP
+ * 		 | 자동 생성이 아니다 (직접 => 폴더) => JSP ThymeLeaf권장 
+ * 	  => Spring Boot보다 Spring Framework
+ * 2. DI (의존성 주입) : @Autowired => @RequiredArgsConstructor
+ * 	  객체 중심 => 스프링에서 생성된 객체 주소를 대입
+ * 	  public class A
+ * 	  {
+ * 		@Autowired
+ * 		private B b; => 속도의 문제 => private를 해제 => 주소 주입
+ * 		=> 객체지향의 캡슐화가 무력화
+ * 
+ * 		@Autowired
+ * 		public A(B b)
+ * 		{
+ * 			this.b=b;
+ * 		}
+ * 	  }
+ */
+@SpringBootApplication
+public class SpringJspProjectApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SpringJspProjectApplication.class, args);
+	}
+
+}

@@ -1,0 +1,5 @@
+package com.sist.web.service;
+import java.util.*;
+public interface BoardReplyService {
+
+}

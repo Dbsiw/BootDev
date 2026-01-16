@@ -1,0 +1,14 @@
+package com.sist.web.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class SeoulController {
+	@GetMapping("/seoul")
+	public String seoul_locataion(Model model) {
+		model.addAttribute("main_jsp","/seoul/location.jsp");
+		return "main/main";
+	}
+}

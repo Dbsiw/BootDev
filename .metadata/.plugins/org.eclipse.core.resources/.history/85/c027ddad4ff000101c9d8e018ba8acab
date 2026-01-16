@@ -1,0 +1,46 @@
+const { defineStore } = Pinia
+
+const useNoticeInsertStore = defineStore('notice_insert', {
+	state: () => ({
+		mem_id: '',
+		not_title: '',
+		not_content: '',
+	}),
+	actions: {
+		async noticeInsert({ memRef, titRef, contRef }) {
+
+			if (this.mem_id === '') {
+				memRef.value.focus()
+				return
+			}
+			if (this.not_title === '') {
+				titRef.value.focus()
+				return
+			}
+			if (this.not_content === '') {
+				contRef.value.focus()
+				return
+			}
+
+			try {
+
+				const res = await axios.post('http://localhost:8080/notice/insert_vue/', {
+					mem_id: this.mem_id,
+					not_title: this.not_title,
+					not_content: this.not_content
+				})
+
+				// 3. 응답 처리
+				// 서버에서 ResponseEntity(HttpStatus.OK)를 보냈으므로 상태 코드로도 확인 가능합니다.
+				if (res.status === 200 || res.data.msg === 'yes') {
+					location.href = "/notice/list"
+				} else {
+					alert('글쓰기 입력에 실패했습니다')
+				}
+			} catch (error) {
+				console.error("통신 에러 발생:", error)
+				alert('서버와 연결할 수 없습니다.')
+			}
+		}
+	}
+})

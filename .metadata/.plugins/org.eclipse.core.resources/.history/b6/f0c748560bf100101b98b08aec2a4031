@@ -1,0 +1,18 @@
+package com.sist.web.restcontroller;
+import java.io.*;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.sist.web.vo.*;
+
+import lombok.RequiredArgsConstructor;
+
+import com.sist.web.service.*;
+@RestController
+@RequiredArgsConstructor
+public class DataBoardRestController {
+	private final DataBoardService dService;
+	
+	@DeleteMapping("/databoard/delete_ok/")
+}

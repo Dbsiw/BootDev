@@ -1,0 +1,40 @@
+package com.sist.web.restcontroller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+// front 연동 => vue : pinia
+//					  => vue의 문법 => javascript
+// 1. java 2. oracle 3. jsp (mvc) 4. spring
+import java.util.*;
+
+import com.mysql.cj.protocol.x.Ok;
+import com.sist.web.service.*;
+import com.sist.web.vo.*;
+
+import lombok.RequiredArgsConstructor;
+@RestController
+@RequiredArgsConstructor
+public class SeoulRestController {
+	private final SeoulService sService;
+	private String[] tables= {
+			"",
+			"seoul_location",
+			"seoul_nature",
+			"seoul_shop"
+			+ ""
+	};
+	@GetMapping("/seoul/list_vue/")
+	public ResponseEntity<Map> seoul_list(
+	  @RequestParam("page") int page,
+	  @RequestParam("type") int type
+	)
+	{
+		Map map=new HashMap();
+		return new ResponseEntity<>(map,HttpStatus.Ok);
+	}
+}

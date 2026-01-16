@@ -1,0 +1,70 @@
+const { defineStore } = Pinia
+
+const useChatStore = defineStore('chat', {
+    state: () => ({
+        stomp: null,
+        users: [],
+        messages: [],
+        currentRoom: 'public',
+        loginUser: '',
+        msg: '' // send 함수에서 사용하는 입력 메시지 변수 추가
+    }),
+    actions: {
+        changeRoom(room) {
+            this.currentRoom = room;
+            this.messages = [];
+        },
+        connect() {
+            const socket = new SockJS('/chat-ws');
+            this.stomp = Stomp.over(socket);
+
+            this.stomp.connect({}, () => {
+                // 1. 접속자 명단 수신
+                this.stomp.subscribe('/topic/users', msg => {
+                    this.users = JSON.parse(msg.body).filter(u => u !== this.loginUser);
+                });
+
+                // 2. 전체 채팅 수신
+                this.stomp.subscribe('/topic/chat', msg => {
+                    this.messages.push(JSON.parse(msg.body));
+                });
+
+                // 3. 1:1 개인 채팅 수신
+                this.stomp.subscribe('/user/queue/chat', msg => {
+                    this.messages.push(JSON.parse(msg.body));
+                });
+
+                // 4. 강제 로그아웃 처리
+                this.stomp.subscribe('/user/queue/force-disconnect', () => {
+                    alert("중복 로그인으로 로그아웃 되었습니다");
+                    location.href = '/logout';
+                });
+            });
+        },
+        // 전체 메시지 전송
+        sendPublic(content) {
+            this.stomp.send('/app/chat/public', {}, JSON.stringify({
+                sender: this.loginUser,
+                message: content
+            }));
+        },
+        // 1:1 메시지 전송
+        sendPrivate(to, content) {
+            this.stomp.send('/app/chat/private', {}, JSON.stringify({
+                receiver: to,
+                message: content
+            }));
+        },
+        // 통합 전송 함수
+        send() {
+            if (this.msg.trim() === '') return;
+
+            if (this.currentRoom === 'public') {
+                this.sendPublic(this.msg);
+            } else {
+                this.sendPrivate(this.currentRoom, this.msg);
+            }
+            this.msg = ''; // 전송 후 입력칸 초기화
+        }
+    }
+})

@@ -1,0 +1,15 @@
+package com.sist.web.controller;
+
+import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.stereotype.Controller;
+
+import lombok.RequiredArgsConstructor;
+
+@Controller
+@RequiredArgsConstructor
+public class ChatController {
+	private final SimpMessagingTemplate template;
+	
+	// 전체 채팅
+	// 1:1 채팅
+}

@@ -1,0 +1,25 @@
+package com.sist.web.security;
+import java.security.*; // Principal
+
+import org.springframework.context.event.EventListener;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.stereotype.Component;
+
+import lombok.RequiredArgsConstructor;
+@Component
+@RequiredArgsConstructor
+public class WebSocketListener {
+	private final WebSocketSessionRegistry wsRegistry;
+	private final SimpMessagingTemplate template;
+	// Stomp
+	// User 접속
+	@EventListener
+	public void connnect() {
+		
+	}
+	// User 해제
+	@EventListener
+	public void disconnect() {
+		
+	}
+}

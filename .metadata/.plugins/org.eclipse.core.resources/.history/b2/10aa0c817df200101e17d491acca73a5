@@ -1,0 +1,13 @@
+package com.sist.web.security;
+
+import java.util.Set;
+import java.util.concurrent.*;
+
+public class UserSessionRegistry {
+	private final Map<String,Set<String>> users=
+			new ConcurrentHashMap<>();
+	public void add(String userid)
+	{
+		
+	}
+}

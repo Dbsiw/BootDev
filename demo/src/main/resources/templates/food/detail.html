@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<style type="text/css">
+.container{
+  margin-top: 50px;
+}
+.row {
+  margin: 0px auto;
+  width: 960px;
+}
+p{
+   overflow: hidden;
+   white-space: nowrap;
+   text-overflow: ellipsis;
+}
+.nav-link:hover{
+  cursor: pointer;
+}
+</style>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+ <div class="container">
+  <div clas="row">
+   <table class="table">
+    <tbody>
+     <tr>
+      <td class="text-center" rowspan="8" width=30%>
+       <img th:src="${vo.poster}" style="width: 270%;height: 300px">
+      </td>
+      <td colspan="2">
+       <h3>[[${vo.name}]]&nbsp;<span style="color:orange">[[${vo.score}]]</span></h3>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</body>
+</html>

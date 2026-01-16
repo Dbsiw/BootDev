@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<!-- Sidebar -->
+	<div id="sidebar" class="col-4 col-12-medium">
+
+		<!-- Excerpts -->
+		<section>
+			<ul class="divided">
+
+			</ul>
+		</section>
+
+
+	</div>
+	<!-- Features -->
+	<section id="features">
+		<div class="container">
+			<header>
+				<h2>
+					오늘의 <strong>맛집</strong>추천!
+				</h2> 
+			</header>
+			<div class="row aln-center">
+				<div class="col-4 col-6-medium col-12-small" th:each="vo:${fList}">
+
+					<!-- Feature -->
+					<section>
+						<a th:href="@{/food/detail(fno=${vo.fno})}" class="image featured"><img th:src="${vo.poster}"/></a>
+						<header>
+							<h3>[[${vo.name}]]</h3>
+						</header>
+						<p>
+							[[${vo.address}]]
+						</p>
+					</section>
+
+				</div>
+				<div class="col-4 col-6-medium col-12-small"></div>
+				<div class="col-12">
+					<ul class="actions">
+						<li><a href="#" class="button icon solid fa-file">더보기</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+</body>
+</html>

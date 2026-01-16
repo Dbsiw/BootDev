@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<div id="main-wrapper">
+		<div class="container">
+			<div class="row aln-center">
+			<img th:src="${fvo.poster}" style="width: 500px; height: 500px">
+				<table class="table">
+					<tr>
+						<td class="text-center" colspan="2">
+							<h3 style="text-align: center">
+								[[${fvo.name}]]&nbsp;<span style="font-size:20px"><strong>[[${fvo.score}]]</strong></span>
+							</h3>
+						</td>
+					</tr>
+					<tr>
+						<th width=30%>주소</th>
+						<td width="70%" class="aln-left">[[${fvo.address}]]</td>
+					</tr>
+					<tr>
+						<th width=30%>전화</th>
+						<td width="70%" class="aln-left">[[${fvo.phone}]]</td>
+					</tr>
+					<tr>
+						<th width=30%>음식종류</th>
+						<td width="70%" class="aln-left">[[${fvo.type}]]</td>
+					</tr>
+					<tr>
+						<th width=30%>가격</th>
+						<td width="70%" class="aln-left">[[${fvo.price}]]</td>
+					</tr>
+					<tr>
+						<th width=30%>주차</th>
+						<td width="70%" class="aln-left">[[${fvo.parking}]]</td>
+					</tr>
+					<tr>
+						<th width=30%>영업시간</th>
+						<td width="70%" class="aln-left">[[${fvo.time}]]</td>
+					</tr>
+					<tr>
+						<th width=30%>테마</th>
+						<td width="70%" class="aln-left">[[${fvo.theme}]]</td>
+					</tr>
+					<tr>
+						<th width=30%>좋아요</th>
+						<td width="70%" class="aln-left">[[${fvo.hit}]]</td>
+					</tr>
+				</table>
+				<table class="table">
+				<tr>
+				<td>
+				[[${fvo.content}]]
+				</td>
+				</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+package com.sist.web.controller;
+import java.util.*;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.sist.web.service.*;
+import com.sist.web.vo.*;
+
+import lombok.RequiredArgsConstructor;
+@Controller
+@RequiredArgsConstructor
+@RequestMapping("databoard/")
+public class DataBoardController {
+	private final DataBoardService dService;
+}

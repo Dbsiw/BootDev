@@ -1,0 +1,12 @@
+package com.sist.web.aop;
+
+import org.aspectj.lang.annotation.Aspect;
+
+@Aspect // 공통 모듈 => 지정된 모든 클래스에 적용
+/*
+ * 	공통사용 : 메소드 / 클래스 => Callback
+ * 	핵심사용 : 개발자 코딩
+ */
+public class SeoulAndBusanAOP {
+
+}

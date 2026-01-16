@@ -1,0 +1,49 @@
+// noticeListStore.js
+const useNoticeListStore = () => {
+// const : 상수를 선언할때 쓴다. 이함수를 통해 공지사항 데이터 창고를 불러옴
+    const { defineStore } = Pinia;
+    
+    return defineStore('notice_list', { 	// defineStore : 창고를 정의한다
+        state: () => ({ //state : 창고 안에 보관할 실제 데이터
+            list: [], // 게시글 목록 (여러 개니까 빈 배열 []로 시작)
+            curpage: 1, // 현재 보고 있는 페이지 번호 (처음엔 1)
+            totalpage: 0, // 전체 페이지 개수 (처음엔 0)
+            vo: {} // 상세보기 할 게시글 하나 (객체 {}로 시작)
+        }),
+        actions: { // actions : 데이터를 가져오거나 수정하는 함수들의 기능
+            async dataRecv() { // 데이터 받아오기 
+			// async: "비동기적으로 동작하겠다"라는 선언 데이터를 가져올 때까지 
+			// 화면이 멈추지 않게 해준다
+                try {
+                    const res = await axios.get('http://localhost:8080/notice/list_vue', {
+                        params: { page: this.curpage }
+                    });
+                    this.list = res.data.list;
+                    this.curpage = res.data.curpage;
+                    this.totalpage = res.data.totalpage;
+                } catch (err) {
+                    console.error("데이터 수신 에러:", err);
+                }
+            },
+            prev() {
+                if (this.curpage > 1) this.curpage--;
+                this.dataRecv();
+            },
+            next() {
+                if (this.curpage < this.totalpage) this.curpage++;
+                this.dataRecv();
+            },
+			async noticeDetail(no){
+				const res=await axios.get('http://localhost:8080/notice/detail_vue',{
+					params:{
+						no:no
+					}
+				})
+				this.vo=res.data
+			}
+			
+        }
+		
+		
+    })();
+};

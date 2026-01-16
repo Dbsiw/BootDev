@@ -1,0 +1,42 @@
+const {defineStore} = Pinia
+const useNoticeInsertStore = defineStore('notice_insert',{
+	state:()=>({
+		mem_id:'',
+		not_title:'',
+		not_content:'',
+	}),
+	actions:{
+		async noticeInsert({memRef,titRef,contRef}){
+			if(this.mem_id==='')
+			{
+				memRef.focus()
+				return		
+			}
+			if(this.not_title==='')
+			{
+				titRef.focus()
+				return
+			}
+			if(this.not_content==='')
+			{
+				contRef.focus()
+				return		
+			}
+			const res=await axios.post('http://localhost:8080/notice/insert_vue/',{
+				mem_id:this.mem_id,
+				not_title:this.not_title,
+				not_content:this.non_content
+			})
+			
+			if(res.data.msg==='yes')
+			{
+				location.href="/notice/list"		
+			}
+			else
+			{
+				alert('글쓰기 입력에 실패했습니다')
+			}
+				
+		}
+	}
+})

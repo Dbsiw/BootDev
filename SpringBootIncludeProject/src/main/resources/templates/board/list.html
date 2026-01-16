@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+.row {
+  margin: 0px auto;
+  width:800px
+}
+/* 제목 스타일 */
+h3.text-center {
+    font-weight: 700;
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: #333;
+    letter-spacing: -0.5px;
+}
+
+/* 테이블 기본 */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #555;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5e5e5 !important;
+}
+
+.table td {
+    background: #ffffff;
+    color: #444;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0f0f0 !important;
+}
+
+/* danger 클래스를 좀 더 밝게 */
+.danger {
+    background: #ffefef !important;
+    color: #d9534f !important;
+}
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="row">
+     <h3 class="text-center">게시판</h3>
+     <table class="table">
+       <tbody>
+        <tr>
+         <td>
+          <a href="/board/insert" class="btn btn-xs btn-warning">새글</a>
+         </td>
+        </tr>
+       </tbody>
+     </table>
+     <table class="table">
+      <thead>
+       <tr class="danger">
+         <th class="text-center" width=10%>번호</th>
+         <th class="text-center" width=45%>제목</th>
+         <th class="text-center" width=15%>이름</th>
+         <th class="text-center" width=20%>작성일</th>
+         <th class="text-center" width=10%>조회수</th>
+       </tr>
+      </thead>
+      <tbody>
+        <tr th:each="vo:${list}">
+          <td class="text-center" width=10%>[[${vo.no}]]</td>
+          <td width=45%><a th:href="@{/board/detail(no=${vo.no})}">[[${vo.subject}]]</a></td>
+          <td class="text-center" width=15%>[[${vo.name}]]</td>
+          <td class="text-center" width=20%>[[${vo.dbday}]]</td>
+          <td class="text-center" width=10% th:text="${vo.hit}"></td>
+        </tr>
+        <tr>
+          <td colspan="5" class="text-center">
+            <a th:href="@{/board/list(page=${curpage>1?curpage-1:curpage})}" class="btn btn-sm btn-info">이전</a>
+            [[${curpage}]] page / [[${totalpage}]] pages
+            <a th:href="@{/board/list(page=${curpage<totalpage?curpage+1:curpage})}" class="btn btn-sm btn-info">다음</a>
+          </td>
+        </tr>
+      </tbody>
+     </table>
+    </div>
+  </div>
+</body>
+</html>

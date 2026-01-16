@@ -1,0 +1,35 @@
+package com.sist.web.restcontroller;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import java.util.*;
+import com.sist.web.service.*;
+import com.sist.web.vo.*;
+
+import lombok.RequiredArgsConstructor;
+@RestController
+@RequiredArgsConstructor
+public class BoardReplyRestController {
+	private final BoardReplyService bService;
+	
+	@GetMapping("/reply/list_vue/")
+	public ResponseEntity<Map> reply_list_vue(@RequestParam("bno") int bno)
+	{
+		Map map=new HashMap<>();
+		try
+		{
+			List<BoardReplyVO> list=bService.boardReplyListData(bno);
+			int count=bService.boardReplyCount(bno);
+			
+			map.put("list", list);
+			map.put("count", count);
+		}catch(Exception ex)
+		{
+			return new ResponseEntity<>(null,HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<>(map,HttpStatus.OK);
+	}
+}

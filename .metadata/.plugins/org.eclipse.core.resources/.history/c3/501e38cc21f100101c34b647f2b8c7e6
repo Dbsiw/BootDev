@@ -1,0 +1,15 @@
+const {defineStore} = Pinia
+const userNoticeUpdateStore=defineStore('notice_update',{
+	state:()=>({
+		not_id:0,          
+		not_title:'',  
+		mem_id:'',        
+		not_content:'',
+		
+		vo:{}
+		           
+	}),
+	actions:{
+		async noticeUpdate({not_id,memRef,titRef,contRef})
+	}
+})

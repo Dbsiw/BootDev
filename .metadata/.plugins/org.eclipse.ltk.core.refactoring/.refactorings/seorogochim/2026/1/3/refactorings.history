@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;seorogochim/src/main/resources/static/noticejs/noticeDeleteStorejs&apos; to &apos;noticeDeleteStore.js&apos;" description="Rename resource &apos;noticeDeleteStorejs&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/resources/static/noticejs/noticeDeleteStorejs" name="noticeDeleteStore.js" stamp="1768376740556" updateReferences="true"/>
+</session>

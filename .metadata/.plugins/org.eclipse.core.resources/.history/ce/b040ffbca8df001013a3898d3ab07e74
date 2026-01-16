@@ -1,0 +1,5 @@
+package com.sist.web.restcontroller;
+// front 연동 => vue : pinia
+public class SeoulRestController {
+
+}

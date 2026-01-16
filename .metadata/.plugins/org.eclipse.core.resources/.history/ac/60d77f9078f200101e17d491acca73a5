@@ -1,0 +1,16 @@
+package com.sist.web.security;
+import java.util.*;
+import java.util.concurrent.*;
+
+import org.springframework.stereotype.Component;
+@Component
+public class LoginSessionRegistry {
+	// userid => HttpSession
+	private final Map<String,String> sessions=
+				new ConcurrentHashMap<>();
+	// 기존의 세션 ID 조회
+	public String get(String userid)
+	{
+		return sessions.get(userid);
+	}
+}

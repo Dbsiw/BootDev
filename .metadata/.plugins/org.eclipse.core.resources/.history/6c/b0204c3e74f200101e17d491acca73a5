@@ -1,0 +1,10 @@
+package com.sist.web.security;
+import java.util.*;
+import java.util.concurrent.*;
+
+import org.springframework.stereotype.Component;
+@Component
+public class LoginSessionRegistry {
+	private final Map<String,String> sessions=
+				new ConcurrentHashMap<>();
+}

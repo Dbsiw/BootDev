@@ -1,0 +1,7 @@
+package com.sist.web.service;
+
+import com.sist.web.mapper.SeoulMapper;
+
+public class SeoulServiceImpl implements SeoulService {
+	private final SeoulMapper service;
+}

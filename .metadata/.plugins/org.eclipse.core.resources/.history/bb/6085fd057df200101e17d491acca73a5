@@ -1,0 +1,8 @@
+package com.sist.web.security;
+import java.security.*; // Principal
+
+import org.springframework.stereotype.Component;
+@Component
+public class WebSocketListener {
+
+}

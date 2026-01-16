@@ -1,0 +1,10 @@
+const {defineStore} = Pinia
+
+const useChatStore=defineStore('chat',{
+	state:()=>({
+		stomp:null
+	}),
+	actions:{
+		
+	}
+})

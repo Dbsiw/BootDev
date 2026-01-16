@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
+		<item key="casesensitive" value="false"/>
+		<item key="wholeword" value="false"/>
+		<item key="isRegEx" value="false"/>
+		<item key="selection" value="공지사항"/>
+		<list key="findhistory">
+			<item value="non"/>
+			<item value="board"/>
+			<item value="공지사항"/>
+			<item value="공지"/>
+			<item value="busan"/>
+			<item value="sService"/>
+			<item value="seoul"/>
+			<item value="section"/>
+		</list>
+		<list key="replacehistory">
+			<item value="jeju"/>
+			<item value="bService"/>
+			<item value="busan"/>
+		</list>
+	</section>
+	<section name="java.lang.Class">
+		<item key="selection" value="&lt;%@ page language=&quot;java&quot; contentType=&quot;text/html; charset=UTF-8&quot;"/>
+		<list key="findhistory">
+			<item value="&lt;%@ page language=&quot;java&quot; contentType=&quot;text/html; charset=UTF-8&quot;"/>
+			<item value="&lt;!DOCTYPE html&gt;"/>
+		</list>
+	</section>
+	<section name="org.eclipse.ui.texteditor.GotoLineAction$GotoLineDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="724"/>
+		<item key="DIALOG_Y_ORIGIN" value="392"/>
+	</section>
+</section>

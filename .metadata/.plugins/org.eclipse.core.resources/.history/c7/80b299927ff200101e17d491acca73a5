@@ -1,0 +1,31 @@
+package com.sist.web.security;
+import java.util.*;
+import java.util.concurrent.*;
+
+import org.springframework.stereotype.Component;
+@Component
+public class WebSocketSessionRegistry {
+	private final Map<String,Set<String>> map=
+						 new ConcurrentHashMap<>();
+	public void register(String userid , String sessionId)
+	{
+		map.computeIfAbsent(userid, k->
+				ConcurrentHashMap.newKeySet()).add(sessionId);
+	}
+	public void unregister(String userid,String sessionId)
+	{
+		Set<String> set=map.get(userid);
+		if(set!=null)
+		{
+			set.remove(sessionId);
+			if(set.isEmpty())
+			{
+				map.remove(userid);
+			}
+		}
+	}
+	public Set<String> getSession(String userid)
+	{
+		return map.getOrDefault(userid, Set.of());
+	}
+}

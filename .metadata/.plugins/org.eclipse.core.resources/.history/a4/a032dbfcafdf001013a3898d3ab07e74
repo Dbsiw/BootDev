@@ -1,0 +1,12 @@
+const {defineStore} = Pinia
+/*
+	1. Pinia 동작
+	   App 생성 => createApp()
+	   Pinia 등록
+	   store 생성
+	   	 | state => 모든 Vue에서 사용하는 공통 변수 : static
+		   props => 불변
+*/
+const useSeoulStore = defineStore('seoul',{
+	
+})
